@@ -477,6 +477,25 @@ textarea:focus-visible {
   font-weight: 700;
 }
 
+/* Категория товара слева, акция — справа. */
+.product-card__badge--right {
+  right: 8px;
+  left: auto;
+}
+
+.product-card__badge--popular {
+  border-color: #1769aa;
+  color: #1769aa;
+  font-weight: 700;
+}
+
+.product-card__badge--new {
+  border-color: #b7dfc4;
+  background: #effaf2;
+  color: #247342;
+  font-weight: 700;
+}
+
 .product-card__body {
   display: flex;
   flex: 1;
@@ -1389,8 +1408,8 @@ textarea:focus-visible {
 /* БЭМ-модификаторы визуально различают типы карточек. */
 .product-card--featured { border-color: #8bb9df; }
 .product-card--featured .product-card__visual { background-image: linear-gradient(135deg, rgba(23,105,170,.10), transparent 65%); }
-.product-card--featured .product-card__badge { border-color: #1769aa; color: #1769aa; font-weight: 700; }
-.product-card--new .product-card__badge { border-color: #b7dfc4; background: #effaf2; color: #247342; font-weight: 700; }
+.product-card--featured .product-card__badge--popular { border-color: #1769aa; color: #1769aa; font-weight: 700; }
+.product-card--new .product-card__badge--new { border-color: #b7dfc4; background: #effaf2; color: #247342; font-weight: 700; }
 .product-card--compact .product-card__visual { min-height: 108px; }
 .product-card--compact .product-card__icon { width: 48px; height: 48px; }
 .back-to-top { position: fixed; z-index: 20; right: 24px; bottom: 24px; display: grid; width: 46px; height: 46px; place-items: center; border: 0; border-radius: 50%; background: var(--color-primary); color: #ffffff; box-shadow: 0 5px 18px rgba(20, 50, 80, .22); font-size: 24px; cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .2s ease, visibility .2s ease, transform .2s ease; }
