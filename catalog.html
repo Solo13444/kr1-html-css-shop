@@ -60,7 +60,7 @@
       <section class="catalog-products" aria-labelledby="catalog-products-title">
         <div class="catalog-products__header"><div><p class="eyebrow">КАТАЛОГ АККАУНТОВ</p><h2 class="catalog-products__title" id="catalog-products-title">Все предложения</h2></div><span class="catalog-products__count">6 карточек</span></div>
         <div class="products-grid products-grid--catalog">
-          <article class="product-card" id="instagram-creator" data-platform="instagram">
+          <article class="product-card product-card--featured" id="instagram-creator" data-platform="instagram">
   <div class="product-card__visual product-card__visual--instagram">
     <span class="product-card__badge">Популярное</span>
     <img class="product-card__icon" src="images/instagram.svg" alt="Иконка Instagram" width="76" height="76">
@@ -82,7 +82,7 @@
     </div>
   </div>
 </article>
-<article class="product-card" id="tiktok-creator" data-platform="tiktok">
+<article class="product-card product-card--compact" id="tiktok-creator" data-platform="tiktok">
   <div class="product-card__visual product-card__visual--tiktok">
     <span class="product-card__badge product-card__badge--muted">Каталог</span>
     <img class="product-card__icon" src="images/tiktok.svg" alt="Иконка TikTok" width="76" height="76">
@@ -104,7 +104,7 @@
     </div>
   </div>
 </article>
-<article class="product-card" id="telegram-channel" data-platform="telegram">
+<article class="product-card product-card--new" id="telegram-channel" data-platform="telegram">
   <div class="product-card__visual product-card__visual--telegram">
     <span class="product-card__badge">Новинка</span>
     <img class="product-card__icon" src="images/telegram.svg" alt="Иконка Telegram" width="76" height="76">
@@ -276,6 +276,7 @@
   <p class="order-form__message" data-form-message role="status" aria-live="polite"></p>
 </form>
 </dialog>
+<button class="back-to-top" type="button" data-back-to-top aria-label="Вернуться наверх" title="Наверх">↑</button>
 <script src="js/main.js"></script>
 </body>
 </html>

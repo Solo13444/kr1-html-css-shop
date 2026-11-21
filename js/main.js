@@ -139,3 +139,23 @@ if (productPage) {
   const orderButton = productPage.querySelector("[data-open-dialog]");
   orderButton.dataset.product = product.title;
 }
+
+
+/* Кнопка возврата к началу страницы. */
+const backToTopButton = document.querySelector("[data-back-to-top]");
+
+if (backToTopButton) {
+  const updateBackToTopVisibility = () => {
+    backToTopButton.classList.toggle("is-visible", window.scrollY > 400);
+  };
+
+  window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
+  updateBackToTopVisibility();
+
+  backToTopButton.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+    });
+  });
+}
