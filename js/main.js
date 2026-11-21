@@ -1,3 +1,4 @@
+
 /* JavaScript для модального окна, формы и страницы товара. */
 
 const dialog = document.getElementById("order-dialog");
@@ -63,7 +64,7 @@ const products = {
     audience: "12,4 тыс.",
     description: "Демонстрационный профиль для визуального контента и публикаций.",
     content: "Визуальный контент",
-    price: "2 900 ₽",
+    price: "2 175 ₽",
     image: "images/instagram.svg"
   },
   "tiktok-creator": {
@@ -139,7 +140,6 @@ if (productPage) {
   const orderButton = productPage.querySelector("[data-open-dialog]");
   orderButton.dataset.product = product.title;
 }
-
 
 /* Кнопка возврата к началу страницы. */
 const backToTopButton = document.querySelector("[data-back-to-top]");
