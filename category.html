@@ -6,16 +6,20 @@
   <meta name="description" content="Отдельные категории демонстрационного каталога SocialMarket.">
   <title>Категория | SocialMarket</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">К основному содержимому</a>
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="site-logo" href="index.html" aria-label="SocialMarket — главная страница">
+    <a class="site-logo" href="index.html">
       <span class="site-logo__mark" aria-hidden="true">S<span class="site-logo__mark-accent">M</span></span>
       <span class="site-logo__word">social<span class="site-logo__word-accent">market</span></span>
     </a>
     <nav class="site-nav" aria-label="Основная навигация">
-      <ul class="site-nav__list">
+      <button class="site-nav__toggle button button--outline" type="button" aria-controls="site-menu" aria-expanded="false" hidden>Меню</button>
+      <ul class="site-nav__list" id="site-menu">
         <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
         <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" aria-current="page" href="catalog.html">Каталог</a></li>
         <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
@@ -50,7 +54,7 @@
         <a class="category-chip" href="category.html?platform=facebook" data-category-link="facebook">Facebook</a>
         <a class="category-chip" href="category.html?platform=discord" data-category-link="discord">Discord</a>
       </nav>
-      <div class="products-grid products-grid--category" data-category-products aria-live="polite"></div>
+      <div class="products-grid products-grid--category" data-category-products></div>
       <div class="category-page__back"><a class="button button--secondary" href="catalog.html">← Вернуться ко всему каталогу</a></div>
     </div>
   </section>
@@ -58,7 +62,7 @@
 <footer class="site-footer">
   <div class="container site-footer__main">
     <div class="site-footer__brand">
-      <a class="site-logo site-logo--footer" href="index.html" aria-label="SocialMarket — главная страница"><span class="site-logo__mark" aria-hidden="true">S<span class="site-logo__mark-accent">M</span></span><span class="site-logo__word">social<span class="site-logo__word-accent">market</span></span></a>
+      <a class="site-logo site-logo--footer" href="index.html"><span class="site-logo__mark" aria-hidden="true">S<span class="site-logo__mark-accent">M</span></span><span class="site-logo__word">social<span class="site-logo__word-accent">market</span></span></a>
       <p>Учебный интернет-магазин аккаунтов социальных сетей.</p>
     </div>
     <div class="site-footer__links"><span class="site-footer__label">Разделы</span><a href="catalog.html">Каталог</a><a href="category.html?platform=instagram">Категории</a><a href="product.html">Карточка товара</a><a href="order.html">Оформление заявки</a></div>
@@ -69,22 +73,22 @@
 <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
   <div class="order-dialog__header"><div><p class="eyebrow">БЫСТРАЯ ЗАЯВКА</p><h2 class="order-dialog__title" id="order-dialog-title">Оставить заявку</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Закрыть окно">×</button></div>
   <p class="order-dialog__description">Заполните форму — появится подтверждение в демонстрационном режиме.</p>
+  <p class="order-dialog__text" data-selected-label hidden></p>
   <form class="order-form" data-request-form action="#" method="post">
     <input type="hidden" name="product" value="" data-selected-product>
     <div class="order-form__grid">
       <div class="order-form__field"><label class="order-form__label" for="category-modal-name">Имя</label><input class="order-form__input" id="category-modal-name" name="name" type="text" placeholder="Как к вам обращаться?" minlength="2" maxlength="60" autocomplete="name" required></div>
       <div class="order-form__field"><label class="order-form__label" for="category-modal-email">E-mail</label><input class="order-form__input" id="category-modal-email" name="email" type="email" placeholder="example@mail.ru" autocomplete="email" required></div>
-      <div class="order-form__field"><label class="order-form__label" for="category-modal-phone">Телефон</label><input class="order-form__input" id="category-modal-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 900 000-00-00" pattern="[+0-9() -]{7,20}" title="Введите номер: цифры, пробелы, скобки, дефис и знак +." autocomplete="tel" required></div>
+      <div class="order-form__field"><label class="order-form__label" for="category-modal-phone">Телефон</label><input class="order-form__input" id="category-modal-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 900 000-00-00" pattern="(?:\+7|8)(?:[ \-\(\)]*[0-9]){10}" title="Введите российский номер из 11 цифр, начиная с +7 или 8." autocomplete="tel" required></div>
       <div class="order-form__field"><label class="order-form__label" for="category-modal-date">Дата связи</label><input class="order-form__input" id="category-modal-date" name="date" type="date" required></div>
       <div class="order-form__field order-form__field--wide"><label class="order-form__label" for="category-modal-topic">Тема заявки</label><select class="order-form__select" id="category-modal-topic" name="topic" required><option value="" selected disabled>Выберите тему</option><option value="account">Вопрос по аккаунту</option><option value="catalog">Вопрос по каталогу</option><option value="other">Другая тема</option></select></div>
       <div class="order-form__field order-form__field--wide"><label class="order-form__label" for="category-modal-comment">Комментарий</label><textarea class="order-form__textarea" id="category-modal-comment" name="comment" placeholder="Уточните ваш вопрос" minlength="4" maxlength="500" rows="4" required></textarea></div>
       <div class="order-form__field order-form__field--wide"><label class="order-form__checkbox" for="category-modal-consent"><input id="category-modal-consent" name="consent" type="checkbox" required><span>Согласен(на) на обработку данных для учебной демонстрации.</span></label></div>
     </div>
     <button class="button button--primary order-form__submit" type="submit">Отправить заявку <span aria-hidden="true">↗</span></button>
-    <p class="order-form__message" data-form-message role="status" aria-live="polite"></p>
+    <p class="order-form__message" data-form-message role="status"></p>
   </form>
 </dialog>
 <button class="back-to-top" type="button" data-back-to-top aria-label="Вернуться наверх" title="Наверх">↑</button>
-<script src="js/main.js"></script>
 </body>
 </html>

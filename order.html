@@ -6,16 +6,20 @@
   <meta name="description" content="Форма демонстрационной заявки с проверкой обязательных полей.">
   <title>Оформление заявки | SocialMarket</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">К основному содержимому</a>
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="site-logo" href="index.html" aria-label="SocialMarket — главная страница">
+    <a class="site-logo" href="index.html">
       <span class="site-logo__mark" aria-hidden="true">S<span class="site-logo__mark-accent">M</span></span>
       <span class="site-logo__word">social<span class="site-logo__word-accent">market</span></span>
     </a>
     <nav class="site-nav" aria-label="Основная навигация">
-      <ul class="site-nav__list">
+      <button class="site-nav__toggle button button--outline" type="button" aria-controls="site-menu" aria-expanded="false" hidden>Меню</button>
+      <ul class="site-nav__list" id="site-menu">
         <li class="site-nav__item"><a class="site-nav__link " href="index.html">Главная</a></li>
         <li class="site-nav__item"><a class="site-nav__link " href="catalog.html">Каталог</a></li>
         <li class="site-nav__item"><a class="site-nav__link " href="product.html">Товар</a></li>
@@ -26,7 +30,7 @@
     <a class="button button--small button--outline site-header__cta" href="order.html">Оставить заявку <span aria-hidden="true">↗</span></a>
   </div>
 </header>
-<main>
+<main id="main-content" tabindex="-1">
   <section class="page-intro page-intro--compact">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Хлебные крошки"><a class="breadcrumbs__link" href="index.html">Главная</a><span class="breadcrumbs__separator" aria-hidden="true">/</span><span class="breadcrumbs__current" aria-current="page">Заявка</span></nav>
@@ -45,7 +49,7 @@
         <a class="order-aside__link" href="catalog.html">Вернуться к каталогу <span aria-hidden="true">→</span></a>
       </aside>
       <div class="order-form-card">
-        <div class="order-form-card__heading"><h2 class="order-form-card__title">Данные для заявки</h2><span class="required-note">* Обязательные поля</span></div>
+        <div class="order-form-card__heading"><h2 class="order-form-card__title">Данные для заявки</h2><span class="required-note">Все поля обязательны</span></div>
         <form class="order-form" data-request-form action="#" method="post">
   <input type="hidden" name="product" value="" data-selected-product>
   <div class="order-form__grid">
@@ -59,7 +63,7 @@
     </div>
     <div class="order-form__field">
       <label class="order-form__label" for="order-page-phone">Телефон</label>
-      <input class="order-form__input" id="order-page-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 900 000-00-00" pattern="[+0-9() -]{7,20}" title="Введите номер: цифры, пробелы, скобки, дефис и знак +." autocomplete="tel" required>
+      <input class="order-form__input" id="order-page-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 900 000-00-00" pattern="(?:\+7|8)(?:[ \-\(\)]*[0-9]){10}" title="Введите российский номер из 11 цифр, начиная с +7 или 8." autocomplete="tel" required>
     </div>
     <div class="order-form__field">
       <label class="order-form__label" for="order-page-date">Дата связи</label>
@@ -86,7 +90,7 @@
     </div>
   </div>
   <button class="button button--primary order-form__submit" type="submit">Отправить заявку <span aria-hidden="true">↗</span></button>
-  <p class="order-form__message" data-form-message role="status" aria-live="polite"></p>
+  <p class="order-form__message" data-form-message role="status"></p>
 </form>
       </div>
     </div>
@@ -95,7 +99,7 @@
 <footer class="site-footer">
   <div class="container site-footer__main">
     <div class="site-footer__brand">
-      <a class="site-logo site-logo--footer" href="index.html" aria-label="SocialMarket — главная страница">
+      <a class="site-logo site-logo--footer" href="index.html">
         <span class="site-logo__mark" aria-hidden="true">S<span class="site-logo__mark-accent">M</span></span>
         <span class="site-logo__word">social<span class="site-logo__word-accent">market</span></span>
       </a>
@@ -128,6 +132,7 @@
     <button class="icon-button" type="button" data-close-dialog aria-label="Закрыть окно">×</button>
   </div>
   <p class="order-dialog__description">Заполните форму — появится подтверждение в демонстрационном режиме.</p>
+  <p class="order-dialog__text" data-selected-label hidden></p>
   <form class="order-form" data-request-form action="#" method="post">
   <input type="hidden" name="product" value="" data-selected-product>
   <div class="order-form__grid">
@@ -141,7 +146,7 @@
     </div>
     <div class="order-form__field">
       <label class="order-form__label" for="order-modal-phone">Телефон</label>
-      <input class="order-form__input" id="order-modal-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 900 000-00-00" pattern="[+0-9() -]{7,20}" title="Введите номер: цифры, пробелы, скобки, дефис и знак +." autocomplete="tel" required>
+      <input class="order-form__input" id="order-modal-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 900 000-00-00" pattern="(?:\+7|8)(?:[ \-\(\)]*[0-9]){10}" title="Введите российский номер из 11 цифр, начиная с +7 или 8." autocomplete="tel" required>
     </div>
     <div class="order-form__field">
       <label class="order-form__label" for="order-modal-date">Дата связи</label>
@@ -168,10 +173,9 @@
     </div>
   </div>
   <button class="button button--primary order-form__submit" type="submit">Отправить заявку <span aria-hidden="true">↗</span></button>
-  <p class="order-form__message" data-form-message role="status" aria-live="polite"></p>
+  <p class="order-form__message" data-form-message role="status"></p>
 </form>
 </dialog>
 <button class="back-to-top" type="button" data-back-to-top aria-label="Вернуться наверх" title="Наверх">↑</button>
-<script src="js/main.js"></script>
 </body>
 </html>
