@@ -6,16 +6,20 @@
   <meta name="description" content="Учебный интернет-магазин с демонстрационным каталогом аккаунтов Instagram, TikTok, Telegram, Snapchat, WhatsApp, Facebook и Discord.">
   <title>Главная | SocialMarket</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">К основному содержимому</a>
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="site-logo" href="index.html" aria-label="SocialMarket — главная страница">
+    <a class="site-logo" href="index.html">
       <span class="site-logo__mark" aria-hidden="true">S<span class="site-logo__mark-accent">M</span></span>
       <span class="site-logo__word">social<span class="site-logo__word-accent">market</span></span>
     </a>
     <nav class="site-nav" aria-label="Основная навигация">
-      <ul class="site-nav__list">
+      <button class="site-nav__toggle button button--outline" type="button" aria-controls="site-menu" aria-expanded="false" hidden>Меню</button>
+      <ul class="site-nav__list" id="site-menu">
         <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" aria-current="page" href="index.html">Главная</a></li>
         <li class="site-nav__item"><a class="site-nav__link " href="catalog.html">Каталог</a></li>
         <li class="site-nav__item"><a class="site-nav__link " href="product.html">Товар</a></li>
@@ -26,7 +30,7 @@
     <a class="button button--small button--outline site-header__cta" href="order.html">Оставить заявку <span aria-hidden="true">↗</span></a>
   </div>
 </header>
-<main>
+<main id="main-content" tabindex="-1">
   <section class="hero">
     <div class="container hero__layout">
       <div class="hero__content">
@@ -39,19 +43,16 @@
         </div>
         <div class="hero__note"><span class="hero__note-icon" aria-hidden="true">✓</span><span>Семь платформ · Единая структура каталога</span></div>
       </div>
-      <div class="hero-art" aria-label="Платформы из каталога">
+      <div class="hero-art">
         <div class="hero-art__orbit hero-art__orbit--one"></div>
         <div class="hero-art__orbit hero-art__orbit--two"></div>
         <div class="hero-art__card hero-art__card--main">
           <span class="hero-art__label">SOCIAL / MARKET</span>
           <div class="hero-art__icons">
-            <img src="images/instagram.svg" alt="Instagram" width="48" height="48">
-            <img src="images/tiktok.svg" alt="TikTok" width="48" height="48">
-            <img src="images/telegram.svg" alt="Telegram" width="48" height="48">
-            <img src="images/snapchat.svg" alt="Snapchat" width="48" height="48">
-            <img src="images/whatsapp.svg" alt="WhatsApp" width="48" height="48">
-            <img src="images/facebook.svg" alt="Facebook" width="48" height="48">
-            <img src="images/discord.svg" alt="Discord" width="48" height="48">
+            <img class="hero-art__image" src="images/platforms-540.webp"
+                 srcset="images/platforms-360.webp 360w, images/platforms-540.webp 540w, images/platforms-720.webp 720w"
+                 sizes="(min-width: 48rem) 290px, (max-width: 23rem) calc(100vw - 72px), 300px"
+                 width="540" height="90" alt="">
           </div>
           <strong>Выберите платформу</strong>
           <span class="hero-art__small">Подробности — в карточках каталога</span>
@@ -199,7 +200,7 @@
 <footer class="site-footer">
   <div class="container site-footer__main">
     <div class="site-footer__brand">
-      <a class="site-logo site-logo--footer" href="index.html" aria-label="SocialMarket — главная страница">
+      <a class="site-logo site-logo--footer" href="index.html">
         <span class="site-logo__mark" aria-hidden="true">S<span class="site-logo__mark-accent">M</span></span>
         <span class="site-logo__word">social<span class="site-logo__word-accent">market</span></span>
       </a>
@@ -234,6 +235,7 @@
     <button class="icon-button" type="button" data-close-dialog aria-label="Закрыть окно">×</button>
   </div>
   <p class="order-dialog__description">Заполните форму — появится подтверждение в демонстрационном режиме.</p>
+  <p class="order-dialog__text" data-selected-label hidden></p>
   <form class="order-form" data-request-form action="#" method="post">
   <input type="hidden" name="product" value="" data-selected-product>
   <div class="order-form__grid">
@@ -247,7 +249,7 @@
     </div>
     <div class="order-form__field">
       <label class="order-form__label" for="home-modal-phone">Телефон</label>
-      <input class="order-form__input" id="home-modal-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 900 000-00-00" pattern="[+0-9() -]{7,20}" title="Введите номер: цифры, пробелы, скобки, дефис и знак +." autocomplete="tel" required>
+      <input class="order-form__input" id="home-modal-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 900 000-00-00" pattern="(?:\+7|8)(?:[ \-\(\)]*[0-9]){10}" title="Введите российский номер из 11 цифр, начиная с +7 или 8." autocomplete="tel" required>
     </div>
     <div class="order-form__field">
       <label class="order-form__label" for="home-modal-date">Дата связи</label>
@@ -274,10 +276,9 @@
     </div>
   </div>
   <button class="button button--primary order-form__submit" type="submit">Отправить заявку <span aria-hidden="true">↗</span></button>
-  <p class="order-form__message" data-form-message role="status" aria-live="polite"></p>
+  <p class="order-form__message" data-form-message role="status"></p>
 </form>
 </dialog>
 <button class="back-to-top" type="button" data-back-to-top aria-label="Вернуться наверх" title="Наверх">↑</button>
-<script src="js/main.js"></script>
 </body>
 </html>

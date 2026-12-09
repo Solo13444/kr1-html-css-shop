@@ -1,3 +1,35 @@
+const menuToggle = document.querySelector(".site-nav__toggle");
+const menuList = document.getElementById("site-menu");
+
+if (menuToggle && menuList) {
+  const desktopMenu = window.matchMedia("(min-width: 48rem)");
+
+  const setMenu = (expanded) => {
+    menuToggle.hidden = desktopMenu.matches;
+    menuToggle.setAttribute("aria-expanded", String(!desktopMenu.matches && expanded));
+    menuList.hidden = !desktopMenu.matches && !expanded;
+  };
+
+  setMenu(false);
+  desktopMenu.addEventListener("change", () => {
+    const focusWasInMenu = menuList.contains(document.activeElement);
+    const focusWasOnToggle = document.activeElement === menuToggle;
+    setMenu(false);
+    if (!desktopMenu.matches && focusWasInMenu) menuToggle.focus();
+    if (desktopMenu.matches && focusWasOnToggle) menuList.querySelector("a").focus();
+  });
+  menuToggle.addEventListener("click", () => setMenu(menuList.hidden));
+  const navigation = menuToggle.closest("nav");
+  navigation.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !navigation.contains(event.relatedTarget)) setMenu(false);
+  });
+  navigation.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !desktopMenu.matches && !menuList.hidden) {
+      setMenu(false);
+      menuToggle.focus();
+    }
+  });
+}
 
 /* JavaScript для модального окна, форм, товара, категорий и фильтров каталога. */
 
@@ -14,6 +46,16 @@ if (dialog) {
     const selectedProduct = dialog.querySelector("[data-selected-product]");
     if (selectedProduct) {
       selectedProduct.value = button.dataset.product || "";
+    }
+    const selectedLabel = dialog.querySelector("[data-selected-label]");
+    if (selectedLabel) {
+      selectedLabel.textContent = selectedProduct?.value || "";
+      selectedLabel.hidden = !selectedProduct?.value;
+    }
+    const message = dialog.querySelector("[data-form-message]");
+    if (message) {
+      message.textContent = "";
+      message.classList.remove("order-form__message--visible");
     }
     dialog.showModal();
   });
@@ -36,6 +78,7 @@ forms.forEach((form) => {
   form.querySelectorAll("input, select, textarea").forEach((field) => {
     field.addEventListener("input", () => {
       field.removeAttribute("aria-invalid");
+      form.querySelector("[data-form-message]").classList.remove("order-form__message--visible");
     });
   });
 
@@ -54,6 +97,7 @@ forms.forEach((form) => {
     }
 
     form.reset();
+    form.querySelectorAll("[aria-invalid]").forEach((field) => field.removeAttribute("aria-invalid"));
   });
 });
 
@@ -154,7 +198,7 @@ const productPage = document.querySelector("[data-product-id]");
 if (productPage) {
   const params = new URLSearchParams(window.location.search);
   const productId = params.get("item") || productPage.dataset.productId;
-  const product = products[productId] || products["instagram-creator"];
+  const product = Object.hasOwn(products, productId) ? products[productId] : products["instagram-creator"];
 
   document.querySelector("[data-product-title]").textContent = product.title;
   document.querySelector("[data-product-platform]").textContent = product.platform;
@@ -213,7 +257,7 @@ if (categoryPage) {
 
   const params = new URLSearchParams(window.location.search);
   const requestedPlatform = params.get("platform") || "instagram";
-  const platformKey = categories[requestedPlatform] ? requestedPlatform : "instagram";
+  const platformKey = Object.hasOwn(categories, requestedPlatform) ? requestedPlatform : "instagram";
   const category = categories[platformKey];
   const categoryProducts = Object.entries(products).filter(([, product]) => product.platformKey === platformKey);
 

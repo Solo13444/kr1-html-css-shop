@@ -6,16 +6,20 @@
   <meta name="description" content="Каталог демонстрационных карточек аккаунтов семи социальных платформ.">
   <title>Каталог | SocialMarket</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">К основному содержимому</a>
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="site-logo" href="index.html" aria-label="SocialMarket — главная страница">
+    <a class="site-logo" href="index.html">
       <span class="site-logo__mark" aria-hidden="true">S<span class="site-logo__mark-accent">M</span></span>
       <span class="site-logo__word">social<span class="site-logo__word-accent">market</span></span>
     </a>
     <nav class="site-nav" aria-label="Основная навигация">
-      <ul class="site-nav__list">
+      <button class="site-nav__toggle button button--outline" type="button" aria-controls="site-menu" aria-expanded="false" hidden>Меню</button>
+      <ul class="site-nav__list" id="site-menu">
         <li class="site-nav__item"><a class="site-nav__link " href="index.html">Главная</a></li>
         <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" aria-current="page" href="catalog.html">Каталог</a></li>
         <li class="site-nav__item"><a class="site-nav__link " href="product.html">Товар</a></li>
@@ -26,7 +30,7 @@
     <a class="button button--small button--outline site-header__cta" href="order.html">Оставить заявку <span aria-hidden="true">↗</span></a>
   </div>
 </header>
-<main>
+<main id="main-content" tabindex="-1">
   <section class="page-intro">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Хлебные крошки"><a class="breadcrumbs__link" href="index.html">Главная</a><span class="breadcrumbs__separator" aria-hidden="true">/</span><span class="breadcrumbs__current" aria-current="page">Каталог</span></nav>
@@ -70,7 +74,7 @@
           <input class="catalog-filters__range" id="price-filter" type="range" min="900" max="3000" step="100" value="3000" data-price-filter>
           <div class="catalog-filters__range-labels"><span>900 ₽</span><span>3 000 ₽</span></div>
           <button class="catalog-filters__reset" type="button" data-filter-reset>Сбросить фильтры</button>
-          <p class="catalog-filters__summary" data-filter-summary role="status" aria-live="polite">Показано 8 из 8 предложений</p>
+          <p class="catalog-filters__summary" data-filter-summary role="status">Показано 8 из 8 предложений</p>
         </div>
         <div class="catalog-filters__note"><span aria-hidden="true">i</span><p>Выберите платформу и предельную цену. Фильтры применяются сразу, без перезагрузки страницы.</p></div>
       </aside>
@@ -286,7 +290,7 @@
 <footer class="site-footer">
   <div class="container site-footer__main">
     <div class="site-footer__brand">
-      <a class="site-logo site-logo--footer" href="index.html" aria-label="SocialMarket — главная страница">
+      <a class="site-logo site-logo--footer" href="index.html">
         <span class="site-logo__mark" aria-hidden="true">S<span class="site-logo__mark-accent">M</span></span>
         <span class="site-logo__word">social<span class="site-logo__word-accent">market</span></span>
       </a>
@@ -319,6 +323,7 @@
     <button class="icon-button" type="button" data-close-dialog aria-label="Закрыть окно">×</button>
   </div>
   <p class="order-dialog__description">Заполните форму — появится подтверждение в демонстрационном режиме.</p>
+  <p class="order-dialog__text" data-selected-label hidden></p>
   <form class="order-form" data-request-form action="#" method="post">
   <input type="hidden" name="product" value="" data-selected-product>
   <div class="order-form__grid">
@@ -332,7 +337,7 @@
     </div>
     <div class="order-form__field">
       <label class="order-form__label" for="catalog-modal-phone">Телефон</label>
-      <input class="order-form__input" id="catalog-modal-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 900 000-00-00" pattern="[+0-9() -]{7,20}" title="Введите номер: цифры, пробелы, скобки, дефис и знак +." autocomplete="tel" required>
+      <input class="order-form__input" id="catalog-modal-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 900 000-00-00" pattern="(?:\+7|8)(?:[ \-\(\)]*[0-9]){10}" title="Введите российский номер из 11 цифр, начиная с +7 или 8." autocomplete="tel" required>
     </div>
     <div class="order-form__field">
       <label class="order-form__label" for="catalog-modal-date">Дата связи</label>
@@ -359,10 +364,9 @@
     </div>
   </div>
   <button class="button button--primary order-form__submit" type="submit">Отправить заявку <span aria-hidden="true">↗</span></button>
-  <p class="order-form__message" data-form-message role="status" aria-live="polite"></p>
+  <p class="order-form__message" data-form-message role="status"></p>
 </form>
 </dialog>
 <button class="back-to-top" type="button" data-back-to-top aria-label="Вернуться наверх" title="Наверх">↑</button>
-<script src="js/main.js"></script>
 </body>
 </html>
