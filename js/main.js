@@ -381,3 +381,13 @@ if (new URLSearchParams(location.search).has("debug")) {
   console.info("Цена, скидка и цена со скидкой:", formatPrice(product.price),
     formatPrice(calculateDiscount(product.price, product.discountPercent)), formatPrice(getProductPrice(product)));
 }
+
+
+const stats = document.querySelector("[data-product-stats]");
+if (stats) stats.textContent = "В наличии: " + countAvailableProducts(products) + " из " + products.length
+  + " · Средняя цена: " + formatPrice(Math.round(calculateAveragePrice(products)));
+
+if (new URLSearchParams(location.search).has("debug")) {
+  console.table(getPreparedProducts(products));
+  console.info("Названия:", getProductTitles(products));
+}
