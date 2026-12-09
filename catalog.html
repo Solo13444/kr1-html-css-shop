@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Каталог демонстрационных карточек аккаунтов семи социальных платформ.">
+  <title>Каталог | SocialMarket</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-logo" href="index.html" aria-label="SocialMarket — главная страница">
+      <span class="site-logo__mark" aria-hidden="true">S<span class="site-logo__mark-accent">M</span></span>
+      <span class="site-logo__word">social<span class="site-logo__word-accent">market</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Основная навигация">
+      <ul class="site-nav__list">
+        <li class="site-nav__item"><a class="site-nav__link " href="index.html">Главная</a></li>
+        <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" aria-current="page" href="catalog.html">Каталог</a></li>
+        <li class="site-nav__item"><a class="site-nav__link " href="product.html">Товар</a></li>
+        <li class="site-nav__item"><a class="site-nav__link " href="order.html">Заявка</a></li>
+        <li class="site-nav__item"><a class="site-nav__link " href="contacts.html">Контакты</a></li>
+      </ul>
+    </nav>
+    <a class="button button--small button--outline site-header__cta" href="order.html">Оставить заявку <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main>
+  <section class="page-intro">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки"><a class="breadcrumbs__link" href="index.html">Главная</a><span class="breadcrumbs__separator" aria-hidden="true">/</span><span class="breadcrumbs__current" aria-current="page">Каталог</span></nav>
+      <p class="eyebrow">КАТАЛОГ</p>
+      <h1 class="page-intro__title">Аккаунты социальных сетей</h1>
+      <p class="page-intro__text">Выберите платформу, изучите демонстрационные характеристики и откройте карточку товара.</p>
+    </div>
+  </section>
+  <section class="section section--catalog">
+    <div class="container catalog-layout">
+      <aside class="catalog-filters" aria-labelledby="catalog-filters-title" data-catalog-filters>
+        <div class="catalog-filters__header"><span class="catalog-filters__icon" aria-hidden="true">☷</span><h2 class="catalog-filters__title" id="catalog-filters-title">Категории и фильтры</h2></div>
+        <div class="catalog-filters__group">
+          <h3 class="catalog-filters__group-title">Страницы категорий</h3>
+          <ul class="category-list">
+            <li class="category-list__item"><a class="category-list__link" href="category.html?platform=instagram"><span class="category-list__dot category-list__dot--instagram"></span>Instagram <span class="category-list__count">02</span></a></li>
+            <li class="category-list__item"><a class="category-list__link" href="category.html?platform=tiktok"><span class="category-list__dot category-list__dot--tiktok"></span>TikTok <span class="category-list__count">01</span></a></li>
+            <li class="category-list__item"><a class="category-list__link" href="category.html?platform=telegram"><span class="category-list__dot category-list__dot--telegram"></span>Telegram <span class="category-list__count">01</span></a></li>
+            <li class="category-list__item"><a class="category-list__link" href="category.html?platform=snapchat"><span class="category-list__dot category-list__dot--snapchat"></span>Snapchat <span class="category-list__count">01</span></a></li>
+            <li class="category-list__item"><a class="category-list__link" href="category.html?platform=whatsapp"><span class="category-list__dot category-list__dot--whatsapp"></span>WhatsApp <span class="category-list__count">01</span></a></li>
+            <li class="category-list__item"><a class="category-list__link" href="category.html?platform=facebook"><span class="category-list__dot category-list__dot--facebook"></span>Facebook <span class="category-list__count">01</span></a></li>
+            <li class="category-list__item"><a class="category-list__link" href="category.html?platform=discord"><span class="category-list__dot category-list__dot--discord"></span>Discord <span class="category-list__count">01</span></a></li>
+          </ul>
+        </div>
+        <div class="catalog-filters__group catalog-filters__group--controls">
+          <h3 class="catalog-filters__group-title">Быстрый фильтр</h3>
+          <label class="catalog-filters__label" for="platform-filter">Платформа</label>
+          <select class="catalog-filters__select" id="platform-filter" data-platform-filter>
+            <option value="all">Все платформы</option>
+            <option value="instagram">Instagram</option>
+            <option value="tiktok">TikTok</option>
+            <option value="telegram">Telegram</option>
+            <option value="snapchat">Snapchat</option>
+            <option value="whatsapp">WhatsApp</option>
+            <option value="facebook">Facebook</option>
+            <option value="discord">Discord</option>
+          </select>
+          <label class="catalog-filters__label catalog-filters__price-label" for="price-filter">
+            <span>Максимальная цена</span><output data-price-output for="price-filter">3 000 ₽</output>
+          </label>
+          <input class="catalog-filters__range" id="price-filter" type="range" min="900" max="3000" step="100" value="3000" data-price-filter>
+          <div class="catalog-filters__range-labels"><span>900 ₽</span><span>3 000 ₽</span></div>
+          <button class="catalog-filters__reset" type="button" data-filter-reset>Сбросить фильтры</button>
+          <p class="catalog-filters__summary" data-filter-summary role="status" aria-live="polite">Показано 8 из 8 предложений</p>
+        </div>
+        <div class="catalog-filters__note"><span aria-hidden="true">i</span><p>Выберите платформу и предельную цену. Фильтры применяются сразу, без перезагрузки страницы.</p></div>
+      </aside>
+      <section class="catalog-products" aria-labelledby="catalog-products-title">
+        <div class="catalog-products__header"><div><p class="eyebrow">КАТАЛОГ АККАУНТОВ</p><h2 class="catalog-products__title" id="catalog-products-title">Все предложения</h2></div><span class="catalog-products__count" data-visible-count>8 предложений</span></div>
+        <div class="products-grid products-grid--catalog">
+          <article class="product-card product-card--featured" id="instagram-creator" data-platform="instagram" data-price="2175" data-catalog-card>
+  <div class="product-card__visual product-card__visual--instagram">
+    <span class="product-card__badge product-card__badge--popular">Популярное</span>
+    <span class="product-card__badge product-card__badge--sale product-card__badge--right">−25%</span>
+    <img class="product-card__icon" src="images/instagram.svg" alt="Иконка Instagram" width="76" height="76">
+    <span class="product-card__platform">Instagram</span>
+  </div>
+  <div class="product-card__body">
+    <p class="product-card__eyebrow">ДЕМО-КАРТОЧКА</p>
+    <h3 class="product-card__title">Instagram · Creator Start</h3>
+    <p class="product-card__description">Визуальный профиль для тематических публикаций.</p>
+    <div class="product-card__facts">
+      <span>Аудитория</span><strong>12,4 тыс.</strong>
+    </div>
+    <div class="product-card__bottom">
+      <div class="product-card__price product-card__price--sale"><span>Цена со скидкой</span><div class="product-card__price-values"><s>2 900 ₽</s><strong>2 175 ₽</strong></div></div>
+      <div class="product-card__actions">
+        <a class="button button--small button--outline" href="product.html?item=instagram-creator">Подробнее</a>
+        <button class="button button--small button--primary" type="button" data-open-dialog data-product="Instagram · Creator Start">Заказать</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="product-card product-card--compact" id="tiktok-creator" data-platform="tiktok" data-price="1800" data-catalog-card>
+  <div class="product-card__visual product-card__visual--tiktok">
+    <span class="product-card__badge product-card__badge--muted">Каталог</span>
+    <img class="product-card__icon" src="images/tiktok.svg" alt="Иконка TikTok" width="76" height="76">
+    <span class="product-card__platform">TikTok</span>
+  </div>
+  <div class="product-card__body">
+    <p class="product-card__eyebrow">ДЕМО-КАРТОЧКА</p>
+    <h3 class="product-card__title">TikTok · Video Start</h3>
+    <p class="product-card__description">Профиль для публикации коротких видео.</p>
+    <div class="product-card__facts">
+      <span>Аудитория</span><strong>8,2 тыс.</strong>
+    </div>
+    <div class="product-card__bottom">
+      <div class="product-card__price"><span>Цена-пример</span><strong>1 800 ₽</strong></div>
+      <div class="product-card__actions">
+        <a class="button button--small button--outline" href="product.html?item=tiktok-creator">Подробнее</a>
+        <button class="button button--small button--primary" type="button" data-open-dialog data-product="TikTok · Video Start">Заказать</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="product-card product-card--new" id="telegram-channel" data-platform="telegram" data-price="2400" data-catalog-card>
+  <div class="product-card__visual product-card__visual--telegram">
+    <span class="product-card__badge product-card__badge--new">Новинка</span>
+    <span class="product-card__badge product-card__badge--promo product-card__badge--right">АКЦИЯ 1+1</span>
+    <img class="product-card__icon" src="images/telegram.svg" alt="Иконка Telegram" width="76" height="76">
+    <span class="product-card__platform">Telegram</span>
+  </div>
+  <div class="product-card__body">
+    <p class="product-card__eyebrow">ДЕМО-КАРТОЧКА</p>
+    <h3 class="product-card__title">Telegram · Channel Start</h3>
+    <p class="product-card__description">Канал для тематических публикаций и новостей.</p>
+    <div class="product-card__facts">
+      <span>Аудитория</span><strong>4,6 тыс.</strong>
+    </div>
+    <div class="product-card__bottom">
+      <div class="product-card__price"><span>Цена-пример</span><strong>2 400 ₽</strong></div><p class="product-card__promotion">1+1 — второй товар в подарок</p>
+      <div class="product-card__actions">
+        <a class="button button--small button--outline" href="product.html?item=telegram-channel">Подробнее</a>
+        <button class="button button--small button--primary" type="button" data-open-dialog data-product="Telegram · Channel Start">Заказать</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="product-card" id="snapchat-profile" data-platform="snapchat" data-price="1200" data-catalog-card>
+  <div class="product-card__visual product-card__visual--snapchat">
+    <span class="product-card__badge product-card__badge--muted">Каталог</span>
+    <img class="product-card__icon" src="images/snapchat.svg" alt="Иконка Snapchat" width="76" height="76">
+    <span class="product-card__platform">Snapchat</span>
+  </div>
+  <div class="product-card__body">
+    <p class="product-card__eyebrow">ДЕМО-КАРТОЧКА</p>
+    <h3 class="product-card__title">Snapchat · Profile Start</h3>
+    <p class="product-card__description">Профиль для визуальных историй.</p>
+    <div class="product-card__facts">
+      <span>Аудитория</span><strong>3,1 тыс.</strong>
+    </div>
+    <div class="product-card__bottom">
+      <div class="product-card__price"><span>Цена-пример</span><strong>1 200 ₽</strong></div>
+      <div class="product-card__actions">
+        <a class="button button--small button--outline" href="product.html?item=snapchat-profile">Подробнее</a>
+        <button class="button button--small button--primary" type="button" data-open-dialog data-product="Snapchat · Profile Start">Заказать</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="product-card" id="whatsapp-business" data-platform="whatsapp" data-price="900" data-catalog-card>
+  <div class="product-card__visual product-card__visual--whatsapp">
+    <span class="product-card__badge product-card__badge--muted">Каталог</span>
+    <img class="product-card__icon" src="images/whatsapp.svg" alt="Иконка WhatsApp" width="76" height="76">
+    <span class="product-card__platform">WhatsApp</span>
+  </div>
+  <div class="product-card__body">
+    <p class="product-card__eyebrow">ДЕМО-КАРТОЧКА</p>
+    <h3 class="product-card__title">WhatsApp · Business Profile</h3>
+    <p class="product-card__description">Профиль для общения с аудиторией.</p>
+    <div class="product-card__facts">
+      <span>Аудитория</span><strong>—</strong>
+    </div>
+    <div class="product-card__bottom">
+      <div class="product-card__price"><span>Цена-пример</span><strong>900 ₽</strong></div>
+      <div class="product-card__actions">
+        <a class="button button--small button--outline" href="product.html?item=whatsapp-business">Подробнее</a>
+        <button class="button button--small button--primary" type="button" data-open-dialog data-product="WhatsApp · Business Profile">Заказать</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="product-card" id="instagram-visual" data-platform="instagram" data-price="2100" data-catalog-card>
+  <div class="product-card__visual product-card__visual--instagram">
+    <span class="product-card__badge product-card__badge--muted">Каталог</span>
+    <img class="product-card__icon" src="images/instagram.svg" alt="Иконка Instagram" width="76" height="76">
+    <span class="product-card__platform">Instagram</span>
+  </div>
+  <div class="product-card__body">
+    <p class="product-card__eyebrow">ДЕМО-КАРТОЧКА</p>
+    <h3 class="product-card__title">Instagram · Visual Brand</h3>
+    <p class="product-card__description">Профиль для портфолио и бренда.</p>
+    <div class="product-card__facts">
+      <span>Аудитория</span><strong>6,8 тыс.</strong>
+    </div>
+    <div class="product-card__bottom">
+      <div class="product-card__price"><span>Цена-пример</span><strong>2 100 ₽</strong></div>
+      <div class="product-card__actions">
+        <a class="button button--small button--outline" href="product.html?item=instagram-visual">Подробнее</a>
+        <button class="button button--small button--primary" type="button" data-open-dialog data-product="Instagram · Visual Brand">Заказать</button>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="product-card product-card--new" id="facebook-page" data-platform="facebook" data-price="1500" data-catalog-card>
+  <div class="product-card__visual product-card__visual--facebook">
+    <span class="product-card__badge product-card__badge--new">Новинка</span>
+    <img class="product-card__icon" src="images/facebook.svg" alt="Иконка Facebook" width="76" height="76">
+    <span class="product-card__platform">Facebook</span>
+  </div>
+  <div class="product-card__body">
+    <p class="product-card__eyebrow">ДЕМО-КАРТОЧКА</p>
+    <h3 class="product-card__title">Facebook · Community Page</h3>
+    <p class="product-card__description">Демонстрационная страница для публикаций и общения с сообществом.</p>
+    <div class="product-card__facts"><span>Аудитория</span><strong>5,7 тыс.</strong></div>
+    <div class="product-card__bottom">
+      <div class="product-card__price"><span>Цена-пример</span><strong>1 500 ₽</strong></div>
+      <div class="product-card__actions">
+        <a class="button button--small button--outline" href="product.html?item=facebook-page">Подробнее</a>
+        <button class="button button--small button--primary" type="button" data-open-dialog data-product="Facebook · Community Page">Заказать</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="product-card product-card--compact" id="discord-community" data-platform="discord" data-price="1900" data-catalog-card>
+  <div class="product-card__visual product-card__visual--discord">
+    <span class="product-card__badge product-card__badge--muted">Каталог</span>
+    <img class="product-card__icon" src="images/discord.svg" alt="Иконка Discord" width="76" height="76">
+    <span class="product-card__platform">Discord</span>
+  </div>
+  <div class="product-card__body">
+    <p class="product-card__eyebrow">ДЕМО-КАРТОЧКА</p>
+    <h3 class="product-card__title">Discord · Community Hub</h3>
+    <p class="product-card__description">Демонстрационное сообщество для тематических обсуждений.</p>
+    <div class="product-card__facts"><span>Участники</span><strong>2,9 тыс.</strong></div>
+    <div class="product-card__bottom">
+      <div class="product-card__price"><span>Цена-пример</span><strong>1 900 ₽</strong></div>
+      <div class="product-card__actions">
+        <a class="button button--small button--outline" href="product.html?item=discord-community">Подробнее</a>
+        <button class="button button--small button--primary" type="button" data-open-dialog data-product="Discord · Community Hub">Заказать</button>
+      </div>
+    </div>
+  </div>
+</article>
+        </div>
+        <p class="catalog-empty-state" data-catalog-empty hidden>По выбранным условиям предложений не найдено. Измените параметры фильтра.</p>
+      </section>
+    </div>
+  </section>
+  <section class="section catalog-comparison" aria-labelledby="comparison-title">
+    <div class="container">
+      <div class="section-heading section-heading--split">
+        <div><p class="eyebrow">СРАВНЕНИЕ</p><h2 class="section-heading__title" id="comparison-title">Сравнение предложений</h2></div>
+        <p class="section-heading__text">Сводная таблица помогает сравнить платформы, формат, аудиторию и учебную цену.</p>
+      </div>
+      <div class="table-wrap comparison-table-wrap">
+        <table class="specifications-table comparison-table">
+          <caption>Характеристики восьми демонстрационных предложений</caption>
+          <thead><tr><th scope="col">Платформа</th><th scope="col">Карточка</th><th scope="col">Аудитория</th><th scope="col">Тип контента</th><th scope="col">Цена</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Instagram</th><td><a href="product.html?item=instagram-creator">Creator Start</a></td><td>12,4 тыс.</td><td>Визуальный контент</td><td>2 175 ₽</td></tr>
+            <tr><th scope="row">TikTok</th><td><a href="product.html?item=tiktok-creator">Video Start</a></td><td>8,2 тыс.</td><td>Короткие видео</td><td>1 800 ₽</td></tr>
+            <tr><th scope="row">Telegram</th><td><a href="product.html?item=telegram-channel">Channel Start</a></td><td>4,6 тыс.</td><td>Посты и обновления</td><td>2 400 ₽</td></tr>
+            <tr><th scope="row">Snapchat</th><td><a href="product.html?item=snapchat-profile">Profile Start</a></td><td>3,1 тыс.</td><td>Истории и фото</td><td>1 200 ₽</td></tr>
+            <tr><th scope="row">WhatsApp</th><td><a href="product.html?item=whatsapp-business">Business Profile</a></td><td>—</td><td>Переписка</td><td>900 ₽</td></tr>
+            <tr><th scope="row">Instagram</th><td><a href="product.html?item=instagram-visual">Visual Brand</a></td><td>6,8 тыс.</td><td>Визуальный контент</td><td>2 100 ₽</td></tr>
+            <tr><th scope="row">Facebook</th><td><a href="product.html?item=facebook-page">Community Page</a></td><td>5,7 тыс.</td><td>Публикации и сообщество</td><td>1 500 ₽</td></tr>
+            <tr><th scope="row">Discord</th><td><a href="product.html?item=discord-community">Community Hub</a></td><td>2,9 тыс.</td><td>Обсуждения</td><td>1 900 ₽</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="comparison-note">Все названия, цены и показатели аудитории приведены исключительно для учебной демонстрации.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container site-footer__main">
+    <div class="site-footer__brand">
+      <a class="site-logo site-logo--footer" href="index.html" aria-label="SocialMarket — главная страница">
+        <span class="site-logo__mark" aria-hidden="true">S<span class="site-logo__mark-accent">M</span></span>
+        <span class="site-logo__word">social<span class="site-logo__word-accent">market</span></span>
+      </a>
+      <p>Учебный интернет-магазин аккаунтов социальных сетей.</p>
+    </div>
+    <div class="site-footer__links">
+      <span class="site-footer__label">Разделы</span>
+      <a href="catalog.html">Каталог</a>
+      <a href="product.html">Карточка товара</a>
+      <a href="order.html">Оформление заявки</a>
+    </div>
+    <div class="site-footer__links">
+      <span class="site-footer__label">На главной</span>
+      <a href="index.html#advantages">Преимущества</a>
+      <a href="index.html#popular">Популярные товары</a>
+      <a href="index.html#contacts">Контакты</a>
+    </div>
+  </div>
+  <div class="container site-footer__bottom">
+    <span>© 2026 SocialMarket · Учебный проект</span>
+    <span>Карточки и цены представлены как примеры. Форма не отправляет данные на сервер.</span>
+  </div>
+</footer>
+<dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+  <div class="order-dialog__header">
+    <div>
+      <p class="eyebrow">БЫСТРАЯ ЗАЯВКА</p>
+      <h2 class="order-dialog__title" id="order-dialog-title">Оставить заявку</h2>
+    </div>
+    <button class="icon-button" type="button" data-close-dialog aria-label="Закрыть окно">×</button>
+  </div>
+  <p class="order-dialog__description">Заполните форму — появится подтверждение в демонстрационном режиме.</p>
+  <form class="order-form" data-request-form action="#" method="post">
+  <input type="hidden" name="product" value="" data-selected-product>
+  <div class="order-form__grid">
+    <div class="order-form__field">
+      <label class="order-form__label" for="catalog-modal-name">Имя</label>
+      <input class="order-form__input" id="catalog-modal-name" name="name" type="text" placeholder="Как к вам обращаться?" minlength="2" maxlength="60" autocomplete="name" required>
+    </div>
+    <div class="order-form__field">
+      <label class="order-form__label" for="catalog-modal-email">E-mail</label>
+      <input class="order-form__input" id="catalog-modal-email" name="email" type="email" placeholder="example@mail.ru" autocomplete="email" required>
+    </div>
+    <div class="order-form__field">
+      <label class="order-form__label" for="catalog-modal-phone">Телефон</label>
+      <input class="order-form__input" id="catalog-modal-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 900 000-00-00" pattern="[+0-9() -]{7,20}" title="Введите номер: цифры, пробелы, скобки, дефис и знак +." autocomplete="tel" required>
+    </div>
+    <div class="order-form__field">
+      <label class="order-form__label" for="catalog-modal-date">Дата связи</label>
+      <input class="order-form__input" id="catalog-modal-date" name="date" type="date" required>
+    </div>
+    <div class="order-form__field order-form__field--wide">
+      <label class="order-form__label" for="catalog-modal-topic">Тема заявки</label>
+      <select class="order-form__select" id="catalog-modal-topic" name="topic" required>
+        <option value="" selected disabled>Выберите тему</option>
+        <option value="account">Вопрос по аккаунту</option>
+        <option value="catalog">Вопрос по каталогу</option>
+        <option value="other">Другая тема</option>
+      </select>
+    </div>
+    <div class="order-form__field order-form__field--wide">
+      <label class="order-form__label" for="catalog-modal-comment">Комментарий</label>
+      <textarea class="order-form__textarea" id="catalog-modal-comment" name="comment" placeholder="Уточните ваш вопрос" minlength="4" maxlength="500" rows="4" required></textarea>
+    </div>
+    <div class="order-form__field order-form__field--wide">
+      <label class="order-form__checkbox" for="catalog-modal-consent">
+        <input id="catalog-modal-consent" name="consent" type="checkbox" required>
+        <span>Согласен(на) на обработку данных для учебной демонстрации.</span>
+      </label>
+    </div>
+  </div>
+  <button class="button button--primary order-form__submit" type="submit">Отправить заявку <span aria-hidden="true">↗</span></button>
+  <p class="order-form__message" data-form-message role="status" aria-live="polite"></p>
+</form>
+</dialog>
+<button class="back-to-top" type="button" data-back-to-top aria-label="Вернуться наверх" title="Наверх">↑</button>
+<script src="js/main.js"></script>
+</body>
+</html>
