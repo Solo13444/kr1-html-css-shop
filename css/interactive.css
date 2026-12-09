@@ -1,0 +1,30 @@
+/* Каталог и сообщения о проверке заявки. */
+.catalog-filters__select + .catalog-filters__label {
+  margin-block-start: 12px;
+}
+
+.catalog-empty-state h3 {
+  margin-top: 0;
+  color: var(--color-text);
+}
+
+.product-card__rating {
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: .875rem;
+}
+
+.product-detail__purchase {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.product-detail__purchase > div {
+  margin-inline-end: auto;
+}
+
+.order-form__message--error {
+  border-color: var(--color-error);
+  color: var(--color-error);
+  background: #fff4f5;
+}

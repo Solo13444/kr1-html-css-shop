@@ -5,28 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Описание и характеристики демонстрационных аккаунтов социальных сетей.">
   <title>Карточка товара | SocialMarket</title>
+  <link rel="icon" href="images/favicon.png" type="image/png">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/interactive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/pricing.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/validation.js" defer></script>
+  <script src="js/modal.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">К основному содержимому</a>
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="site-logo" href="index.html" aria-label="SocialMarket — главная страница">
+    <a class="site-logo" href="index.html">
       <span class="site-logo__mark" aria-hidden="true">S<span class="site-logo__mark-accent">M</span></span>
       <span class="site-logo__word">social<span class="site-logo__word-accent">market</span></span>
     </a>
     <nav class="site-nav" aria-label="Основная навигация">
-      <ul class="site-nav__list">
+      <button class="site-nav__toggle button button--outline" type="button" aria-controls="site-menu" aria-expanded="false" hidden>Меню</button>
+      <ul class="site-nav__list" id="site-menu">
         <li class="site-nav__item"><a class="site-nav__link " href="index.html">Главная</a></li>
         <li class="site-nav__item"><a class="site-nav__link " href="catalog.html">Каталог</a></li>
         <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" aria-current="page" href="product.html">Товар</a></li>
         <li class="site-nav__item"><a class="site-nav__link " href="order.html">Заявка</a></li>
         <li class="site-nav__item"><a class="site-nav__link " href="contacts.html">Контакты</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина <span class="cart-count" data-cart-count>0</span></a></li>
       </ul>
     </nav>
     <a class="button button--small button--outline site-header__cta" href="order.html">Оставить заявку <span aria-hidden="true">↗</span></a>
   </div>
 </header>
-<main>
+<main id="main-content" tabindex="-1">
   <section class="page-intro page-intro--compact">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Хлебные крошки"><a class="breadcrumbs__link" href="index.html">Главная</a><span class="breadcrumbs__separator" aria-hidden="true">/</span><a class="breadcrumbs__link" href="catalog.html">Каталог</a><span class="breadcrumbs__separator" aria-hidden="true">/</span><span class="breadcrumbs__current" aria-current="page">Карточка товара</span></nav>
@@ -53,12 +68,13 @@
             <div class="product-detail__fact"><span>Платформа</span><strong data-detail-platform>Instagram</strong></div>
             <div class="product-detail__fact"><span>Аудитория</span><strong data-detail-audience>12,4 тыс.</strong></div>
           </div>
-          <div class="product-detail__purchase"><div><span>Цена-пример</span><strong data-product-price>2 900 ₽</strong></div><button class="button button--primary" type="button" data-open-dialog data-product="Instagram · Creator Start">Оставить заявку <span aria-hidden="true">↗</span></button></div>
+          <p class="product-card__rating" data-product-stock>В наличии</p>
+          <div class="product-detail__purchase"><div><span>Цена-пример</span><strong data-product-price>2 175 ₽</strong></div><button class="button button--primary" type="button" data-cart-add="instagram-creator">В корзину</button><button class="button button--outline" type="button" data-open-dialog data-product="Instagram · Creator Start">Оставить заявку <span aria-hidden="true">↗</span></button></div>
         </div>
       </article>
       <section class="specifications" aria-labelledby="specifications-title">
         <div class="section-heading section-heading--split section-heading--table"><div><p class="eyebrow">ХАРАКТЕРИСТИКИ</p><h2 class="section-heading__title" id="specifications-title">Информация о товаре</h2></div><span class="specifications__aside">Данные приведены для учебного примера</span></div>
-        <div class="table-wrap">
+        <div class="table-wrap table-scroll" tabindex="0" role="region" aria-labelledby="specifications-title">
           <table class="specifications-table">
             <caption>Характеристики выбранной демонстрационной карточки</caption>
             <thead><tr><th scope="col">Характеристика</th><th scope="col">Значение</th></tr></thead>
@@ -67,7 +83,7 @@
               <tr><th scope="row">Аудитория</th><td data-detail-row="audience">12,4 тыс.</td></tr>
               <tr><th scope="row">Тип контента</th><td data-detail-row="content">Визуальный контент</td></tr>
               <tr><th scope="row">Тип карточки</th><td>Демонстрационный пример</td></tr>
-              <tr><th scope="row">Стоимость</th><td data-detail-row="price">2 900 ₽</td></tr>
+              <tr><th scope="row">Стоимость</th><td data-detail-row="price">2 175 ₽</td></tr>
             </tbody>
           </table>
         </div>
@@ -79,7 +95,7 @@
 <footer class="site-footer">
   <div class="container site-footer__main">
     <div class="site-footer__brand">
-      <a class="site-logo site-logo--footer" href="index.html" aria-label="SocialMarket — главная страница">
+      <a class="site-logo site-logo--footer" href="index.html">
         <span class="site-logo__mark" aria-hidden="true">S<span class="site-logo__mark-accent">M</span></span>
         <span class="site-logo__word">social<span class="site-logo__word-accent">market</span></span>
       </a>
@@ -89,6 +105,7 @@
       <span class="site-footer__label">Разделы</span>
       <a href="catalog.html">Каталог</a>
       <a href="product.html">Карточка товара</a>
+      <a href="cart.html">Корзина</a>
       <a href="order.html">Оформление заявки</a>
     </div>
     <div class="site-footer__links">
@@ -112,6 +129,7 @@
     <button class="icon-button" type="button" data-close-dialog aria-label="Закрыть окно">×</button>
   </div>
   <p class="order-dialog__description">Заполните форму — появится подтверждение в демонстрационном режиме.</p>
+  <p class="order-dialog__text" data-selected-label hidden></p>
   <form class="order-form" data-request-form action="#" method="post">
   <input type="hidden" name="product" value="" data-selected-product>
   <div class="order-form__grid">
@@ -125,7 +143,7 @@
     </div>
     <div class="order-form__field">
       <label class="order-form__label" for="product-modal-phone">Телефон</label>
-      <input class="order-form__input" id="product-modal-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 900 000-00-00" pattern="[+0-9() -]{7,20}" title="Введите номер: цифры, пробелы, скобки, дефис и знак +." autocomplete="tel" required>
+      <input class="order-form__input" id="product-modal-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 900 000-00-00" pattern="(?:\+?7|8)(?:[ \-\(\)]*[0-9]){10}" title="Введите 11 цифр, начиная с +7, 7 или 8." autocomplete="tel" required>
     </div>
     <div class="order-form__field">
       <label class="order-form__label" for="product-modal-date">Дата связи</label>
@@ -152,10 +170,9 @@
     </div>
   </div>
   <button class="button button--primary order-form__submit" type="submit">Отправить заявку <span aria-hidden="true">↗</span></button>
-  <p class="order-form__message" data-form-message role="status" aria-live="polite"></p>
+  <p class="order-form__message" data-form-message role="status"></p>
 </form>
 </dialog>
 <button class="back-to-top" type="button" data-back-to-top aria-label="Вернуться наверх" title="Наверх">↑</button>
-<script src="js/main.js"></script>
 </body>
 </html>
