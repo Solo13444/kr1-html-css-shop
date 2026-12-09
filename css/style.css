@@ -784,6 +784,8 @@ p {
 
 .category-list {
   display: flex;
+  padding-inline-start: 0;
+  list-style: none;
   flex-direction: column;
   gap: 5px;
 }
