@@ -102,7 +102,7 @@ forms.forEach((form) => {
 });
 
 /* Данные для одной страницы товара */
-const products = {
+const legacyProducts = {
   "instagram-creator": {
     title: "Instagram · Creator Start",
     platform: "Instagram",
@@ -198,7 +198,7 @@ const productPage = document.querySelector("[data-product-id]");
 if (productPage) {
   const params = new URLSearchParams(window.location.search);
   const productId = params.get("item") || productPage.dataset.productId;
-  const product = Object.hasOwn(products, productId) ? products[productId] : products["instagram-creator"];
+  const product = Object.hasOwn(legacyProducts, productId) ? legacyProducts[productId] : legacyProducts["instagram-creator"];
 
   document.querySelector("[data-product-title]").textContent = product.title;
   document.querySelector("[data-product-platform]").textContent = product.platform;
@@ -259,7 +259,7 @@ if (categoryPage) {
   const requestedPlatform = params.get("platform") || "instagram";
   const platformKey = Object.hasOwn(categories, requestedPlatform) ? requestedPlatform : "instagram";
   const category = categories[platformKey];
-  const categoryProducts = Object.entries(products).filter(([, product]) => product.platformKey === platformKey);
+  const categoryProducts = Object.entries(legacyProducts).filter(([, product]) => product.platformKey === platformKey);
 
   const title = categoryPage.querySelector("[data-category-title]");
   const description = categoryPage.querySelector("[data-category-description]");
@@ -369,4 +369,15 @@ if (backToTopButton) {
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
     });
   });
+}
+
+
+const productOutput = document.querySelector("[data-product-summary]");
+if (productOutput) productOutput.textContent = createProductSummary(products[0]);
+
+if (new URLSearchParams(location.search).has("debug")) {
+  const product = products[0];
+  console.info("Товар:", createProductSummary(product));
+  console.info("Цена, скидка и цена со скидкой:", formatPrice(product.price),
+    formatPrice(calculateDiscount(product.price, product.discountPercent)), formatPrice(getProductPrice(product)));
 }
